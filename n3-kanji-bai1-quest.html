@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>漢字クエスト N3 – Bài 1</title>
+<meta name="claude:search" content="Game ôn tập Kanji tiếng Nhật N3 bài 1 với 10 chữ: 任 信 伸 代 付 件 位 倍 保 個. Có thẻ học nhanh và 5 chế độ trắc nghiệm: cách đọc, chọn kanji, điền từ, nghĩa tiếng Việt và thử thách tổng hợp. Tính điểm XP, chuỗi đúng liên tiếp và xếp hạng, giống ứng dụng học từ vựng.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg1:#f3efff;--bg2:#e4f1ff;--card:#fff;--tx:#241f3d;--mu:#6a6585;--bd:#ddd6f5;--ac:#6c4de6;--ac2:#ff7a59;--ok:#12a05c;--okb:#dcf7e8;--bad:#d93a3a;--badb:#fde4e4;--gold:#f5b301;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg1:#171332;--bg2:#0f1f3a;--card:#241f45;--tx:#f0ecff;--mu:#a9a3cc;--bd:#3d3669;--ac:#9a82ff;--ac2:#ff936f;--ok:#4be28f;--okb:#12382a;--bad:#ff7b7b;--badb:#4a1f2a}}
+:root[data-theme="dark"]{--bg1:#171332;--bg2:#0f1f3a;--card:#241f45;--tx:#f0ecff;--mu:#a9a3cc;--bd:#3d3669;--ac:#9a82ff;--ac2:#ff936f;--ok:#4be28f;--okb:#12382a;--bad:#ff7b7b;--badb:#4a1f2a}
+html{color-scheme:light dark;height:100%}
+body{margin:0;min-height:100%;background:linear-gradient(160deg,var(--bg1),var(--bg2)) fixed;color:var(--tx);font:16px/1.5 "Segoe UI",Arial,"Hiragino Sans","Yu Gothic",sans-serif}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg1);z-index:20}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:10;background:var(--card);border-bottom:1px solid var(--bd)}
+.top{max-width:780px;margin:auto;padding:10px 16px;display:flex;align-items:center;gap:10px}
+.logo{font-weight:800;font-size:18px;cursor:pointer;flex:1}.logo span{color:var(--ac)}
+.chip{background:var(--bg1);border:1px solid var(--bd);border-radius:20px;padding:3px 12px;font-weight:700;font-size:14px;white-space:nowrap}
+main{max-width:780px;margin:auto;padding:18px 16px 70px}
+.hero{background:linear-gradient(135deg,var(--ac),var(--ac2));color:#fff;border-radius:20px;padding:22px;margin-bottom:18px}
+.hero h1{margin:0 0 4px;font-size:26px}.hero p{margin:0;opacity:.95}
+.hero .k{font-size:34px;letter-spacing:6px;margin-top:10px;font-weight:700}
+h2{font-size:18px;margin:26px 0 10px}
+.modes{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
+.m{background:var(--card);border:2px solid var(--bd);border-radius:16px;padding:14px;cursor:pointer;text-align:left;font:inherit;color:var(--tx);transition:transform .15s,border-color .15s}
+.m:hover{transform:translateY(-3px);border-color:var(--ac)}
+.m b{display:block;font-size:17px}.m small{color:var(--mu)}.m i{font-style:normal;font-size:28px;display:block}
+.m em{float:right;font-style:normal;font-size:12px;color:var(--gold);font-weight:700}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px}
+.c{background:var(--card);border:2px solid var(--bd);border-radius:14px;padding:10px;text-align:center;cursor:pointer;font:inherit;color:var(--tx)}
+.c .big{font-size:44px;line-height:1.1;font-weight:700;color:var(--ac)}.c .hv{font-weight:700;font-size:13px;color:var(--ac2)}
+.c .d{display:none;text-align:left;font-size:13px;margin-top:6px;color:var(--mu)}
+.c.on{grid-column:1/-1}.c.on .d{display:block}.c.on .big{font-size:60px}
+.d b{color:var(--tx)}
+.bar{height:10px;background:var(--bd);border-radius:8px;overflow:hidden;margin:4px 0 16px}.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--ac),var(--ac2));transition:width .3s}
+.qc{background:var(--card);border:2px solid var(--bd);border-radius:20px;padding:20px;text-align:center}
+.tag{display:inline-block;background:var(--bg1);color:var(--ac);font-weight:700;font-size:13px;border-radius:12px;padding:2px 12px}
+.q{font-size:34px;font-weight:700;margin:12px 0 2px;line-height:1.3}.q.s{font-size:22px}.sub{color:var(--mu);margin:0 0 14px}
+.opts{display:grid;gap:10px;margin-top:10px}
+.opts button{font:inherit;font-size:19px;color:var(--tx);background:var(--bg1);border:2px solid var(--bd);border-radius:14px;padding:12px 14px;cursor:pointer;text-align:left;display:flex;gap:10px;align-items:center}
+.opts button kbd{background:var(--card);border:1px solid var(--bd);border-radius:8px;padding:0 8px;font:700 13px inherit;color:var(--mu)}
+.opts button:hover:not(:disabled){border-color:var(--ac)}.opts button:disabled{cursor:default}
+.opts .ok{background:var(--okb);border-color:var(--ok);color:var(--ok);font-weight:700}.opts .bad{background:var(--badb);border-color:var(--bad);color:var(--bad)}
+.fb{margin-top:14px;padding:12px;border-radius:14px;text-align:left;display:none}
+.fb.ok{display:block;background:var(--okb)}.fb.bad{display:block;background:var(--badb)}
+.go,.btn{font:inherit;font-weight:700;background:var(--ac);color:#fff;border:0;border-radius:14px;padding:12px 24px;cursor:pointer;margin-top:12px}
+.btn.alt{background:var(--bg1);color:var(--ac);border:2px solid var(--bd)}
+.res{text-align:center}.res .st{font-size:46px;letter-spacing:4px}.res .sc{font-size:44px;font-weight:800;color:var(--ac)}
+.rev{text-align:left;margin-top:14px}.rev div{border-bottom:1px dashed var(--bd);padding:6px 0}
+.pop{animation:pop .35s}@keyframes pop{0%{transform:scale(.96)}50%{transform:scale(1.03)}100%{transform:scale(1)}}
+.shake{animation:sh .3s}@keyframes sh{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header><div class="top"><div class="logo" id="home">漢字<span>クエスト</span> N3</div><div class="chip" id="stk">🔥 0</div><div class="chip" id="xp">⭐ 0 XP</div></div></header>
+<main id="app"></main>
+<script>
+var K={"任":["NHIỆM","ニン","まか・せる","Giao phó công việc (仕) cho người khác.",["責任|せきにん|trách nhiệm","担任|たんにん|giáo viên chủ nhiệm","任せる|まかせる|giao phó"]],
+"信":["TÍN","シン","","Lời nói (言) của con người (亻) thì có thể tin tưởng.",["信じる|しんじる|tin tưởng","通信|つうしん|viễn thông","信用|しんよう|sự tin tưởng"]],
+"伸":["THÂN","","の・びる／の・ばす","Người (亻) nói (申) khiêm nhường thì câu sẽ dài ra.",["伸びる|のびる|dài ra","伸ばす|のばす|kéo dài ra"]],
+"代":["ĐẠI","ダイ","か・わる／か・える","Người (亻) chiếm lấy (弋) vị trí của người khác, tức là thay thế.",["代表|だいひょう|đại biểu","代金|だいきん|tiền phí","時代|じだい|thời đại"]],
+"付":["PHÓ","フ","つ・く／つ・ける","Tay (寸) cầm đồ vật gắn vào người (亻) để mang theo.",["付近|ふきん|vùng lân cận","付ける|つける|gắn, đeo","付く|つく|dính"]],
+"件":["KIỆN","ケン","","Đấu bò là sự kiện (件) có Người (亻) chơi với Bò (牛).",["条件|じょうけん|điều kiện","事件|じけん|sự kiện, vụ việc","用件|ようけん|việc cần làm"]],
+"位":["VỊ","イ","","Vị trí của người (亻) đang đứng (立).",["位置|いち|vị trí","一位|いちい|hạng nhất","単位|たんい|đơn vị"]],
+"倍":["BỘI","バイ","","Người (亻) đứng (立) lên chiếc hộp (口) thì chiều cao tăng gấp đôi.",["二倍|にばい|gấp đôi","何倍|なんばい|gấp mấy lần","倍返し|ばいがえし|trả đũa gấp đôi"]],
+"保":["BẢO","ホ","たも・つ","Người dùng miệng (口) kêu gọi trồng cây (木) để bảo vệ môi trường.",["保険|ほけん|bảo hiểm","保存|ほぞん|lưu, bảo quản","保つ|たもつ|giữ, duy trì"]],
+"個":["CÁ","コ","","Cá tính là người cho hết những thứ cũ (古) vào khung (口).",["個性|こせい|cá tính","個人|こじん|cá nhân","一個|いっこ|một cái"]]};
+var W=[],WX={"責任":"せきじん,ぜきにん","担任":"だんにん,たんじん","任せる":"にんせる,まかさせる","信じる":"しじる,しんじゅる","通信":"とうしん,つうじん","信用":"しんゆう,しんよ","伸びる":"しんびる,のべる","伸ばす":"しんばす,のぼす","代表":"だいびょう,たいひょう","代金":"だいぎん,たいきん","時代":"じたい,しだい","付近":"ふうきん,ふぎん","付ける":"つげる,ふける","付く":"ふく,つぐ","条件":"じょうげん,しょうけん","事件":"じげん,ごけん","用件":"よけん,ようげん","位置":"いじ,いっち","一位":"いちに,いっち","単位":"たいい,だんい","二倍":"にぱい,じばい","何倍":"なにばい,なんぱい","倍返し":"ばいかえし,ばいげえし","保険":"ほうけん,ぼけん","保存":"ほそん,ぼぞん","保つ":"ほつ,たもる","個性":"こうせい,こしょう","個人":"ごじん,こにん","一個":"いちこ,いっか"};
+for(var kk in K)K[kk][4].forEach(function(s){var a=s.split("|");W.push({w:a[0],r:a[1],v:a[2],k:kk,x:WX[a[0]].split(",")})});
+var F=[["後輩に仕事を（　）。","任せる","信じる|付ける|保つ"],["彼は（　）できる人だ。","信用","通信|責任|単位"],["髪が（　）。","伸びる","付く|保つ|任せる"],["足を（　）。","伸ばす","任せる|付く|信じる"],["学生（　）として意見を言う。","代表","責任|保険|個人"],["ホテルで（　）を払う。","代金","条件|単位|事件"],["東京駅（　）のホテルに泊まる。","付近","位置|保険|通信"],["マスクを（　）。","付ける","任せる|保つ|伸ばす"],["服にシミが（　）。","付く","付ける|伸びる|信じる"],["日本語のおかげで給料が何（　）も上がった。","倍","位|件|個"],["社会（　）に入る。","保険","保存|通信|事件"],["ファイルを（　）する。","保存","保険|責任|代金"],["距離を（　）。","保つ","任せる|付く|信じる"],["彼女は（　）が強い人だ。","個性","個人|事件|保険"],["試験で（　）になった。","一位","単位|位置|条件"],["昨日、駅の近くで（　）が起きた。","事件","条件|用件|通信"],["長さや重さの（　）を調べる。","単位","位置|個人|責任"],["グーグルマップで（　）を確認する。","位置","単位|一位|条件"],["（　）の先生はやさしい人だ。","担任","責任|通信|代表"],["仕事に（　）がある。","責任","個性|付近|倍"]];
+function sh(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
+function pk(a,n){return sh(a).slice(0,n)}
+function info(w){var o=W.filter(function(x){return x.w===w})[0];return o?w+"（"+o.r+"）: "+o.v:w}
+var mk={
+ read:function(o){return{tag:"📖 Cách đọc",q:o.w,sub:"Chọn cách đọc đúng",opts:sh([o.r].concat(o.x,pk(W.filter(function(x){return x.r!==o.r&&o.x.indexOf(x.r)<0}),1).map(function(x){return x.r}))),a:o.r,e:info(o.w)}},
+ kanji:function(o){var ks=Object.keys(K).filter(function(k){return k!==o.k}),d=pk(ks,3).map(function(k){return o.w.replace(o.k,k)});return{tag:"✍️ Chọn kanji",q:o.r,sub:"Chọn cách viết đúng",opts:sh([o.w].concat(d)),a:o.w,e:info(o.w)+"  ·  Mẹo "+o.k+" ("+K[o.k][0]+"): "+K[o.k][3]}},
+ mean:function(o){return{tag:"🇻🇳 Nghĩa",q:o.w,sub:"Chọn nghĩa tiếng Việt đúng",opts:sh([o.v].concat(pk(W.filter(function(x){return x.v!==o.v}),3).map(function(x){return x.v}))),a:o.v,e:o.w+"（"+o.r+"）= "+o.v}},
+ fill:function(f){var n=info(f[1]);return{tag:"🧩 Điền từ",q:f[0],s:1,sub:"Chọn từ thích hợp nhất",opts:sh([f[1]].concat(f[2].split("|"))),a:f[1],e:n}},
+ hv:function(k){var d=pk(Object.keys(K).filter(function(x){return x!==k}),3);return{tag:"🧠 Hán Việt",q:K[k][0],sub:"Kanji nào ứng với âm Hán Việt này?",opts:sh([k].concat(d)),a:k,e:k+" ("+K[k][0]+"): "+K[k][3]}}
+};
+var MODES=[["read","📖","Cách đọc","Đọc đúng từ kanji",10],["kanji","✍️","Chọn kanji","Từ hiragana chọn chữ Hán",10],["fill","🧩","Điền từ","Điền từ vào câu",12],["mean","🇻🇳","Nghĩa tiếng Việt","Hiểu nghĩa từ",10],["mix","🔥","Thử thách tổng hợp","Trộn 5 dạng, 20 câu",20]];
+function build(m){var L=[],i;
+ if(m==="read")pk(W,10).forEach(function(o){L.push(mk.read(o))});
+ if(m==="kanji")pk(W,10).forEach(function(o){L.push(mk.kanji(o))});
+ if(m==="mean")pk(W,10).forEach(function(o){L.push(mk.mean(o))});
+ if(m==="fill")pk(F,12).forEach(function(f){L.push(mk.fill(f))});
+ if(m==="mix"){pk(W,4).forEach(function(o){L.push(mk.read(o))});pk(W,4).forEach(function(o){L.push(mk.kanji(o))});pk(W,4).forEach(function(o){L.push(mk.mean(o))});pk(F,4).forEach(function(f){L.push(mk.fill(f))});pk(Object.keys(K),4).forEach(function(k){L.push(mk.hv(k))});L=sh(L)}
+ return L}
+var app=document.getElementById("app"),XP=0,best={},st=0,Q,qi,ok,wrong,streak,gain;
+function bar(){document.getElementById("xp").textContent="⭐ "+XP+" XP";document.getElementById("stk").textContent="🔥 "+streak}
+function home(){streak=0;bar();
+ var h='<div class="hero"><h1>漢字クエスト</h1><p>Ôn tập Kanji N3 · 第1課</p><div class="k">任信伸代付件位倍保個</div></div><h2>🎮 Chọn chế độ luyện tập</h2><div class="modes">';
+ MODES.forEach(function(m){h+='<button class="m" data-m="'+m[0]+'"><i>'+m[1]+'</i><b>'+m[2]+(best[m[0]]!=null?'<em>Tốt nhất '+best[m[0]]+'%</em>':'')+'</b><small>'+m[3]+' · '+m[4]+' câu</small></button>'});
+ h+='</div><h2>🗂️ Thẻ học nhanh (bấm để lật)</h2><div class="cards">';
+ Object.keys(K).forEach(function(k){var v=K[k];h+='<button class="c" data-k="'+k+'"><div class="big">'+k+'</div><div class="hv">'+v[0]+'</div><div class="d"><b>Âm On:</b> '+(v[1]||"–")+'<br><b>Âm Kun:</b> '+(v[2]||"–")+'<br><b>Mẹo nhớ:</b> '+v[3]+'<br>'+v[4].map(function(s){var a=s.split("|");return "<b>"+a[0]+"</b>（"+a[1]+"）"+a[2]}).join("<br>")+'</div></button>'});
+ app.innerHTML=h+'</div>';
+ app.querySelectorAll(".m").forEach(function(b){b.onclick=function(){start(b.dataset.m)}});
+ app.querySelectorAll(".c").forEach(function(b){b.onclick=function(){b.classList.toggle("on")}});
+}
+var mode;
+function start(m){mode=m;Q=build(m);qi=0;ok=0;wrong=[];streak=0;gain=0;show()}
+function show(){bar();var q=Q[qi],h='<div class="bar"><i style="width:'+(qi/Q.length*100)+'%"></i></div><div class="qc pop"><span class="tag">'+q.tag+'  ·  '+(qi+1)+' / '+Q.length+'</span><div class="q'+(q.s?' s':'')+'">'+q.q+'</div><p class="sub">'+q.sub+'</p><div class="opts">';
+ q.opts.forEach(function(o,i){h+='<button data-i="'+i+'"><kbd>'+(i+1)+'</kbd>'+o+'</button>'});
+ app.innerHTML=h+'</div><div class="fb" id="fb"></div><div id="nx"></div></div>';
+ app.querySelectorAll(".opts button").forEach(function(b){b.onclick=function(){pick(+b.dataset.i)}});
+}
+function pick(i){var q=Q[qi];if(q.done)return;q.done=1;var bs=app.querySelectorAll(".opts button"),good=q.opts[i]===q.a,fb=document.getElementById("fb");
+ bs.forEach(function(b,j){b.disabled=true;if(q.opts[j]===q.a)b.classList.add("ok")});
+ if(good){ok++;streak++;var g=10+Math.min(streak,5)*2;XP+=g;gain+=g;fb.className="fb ok";fb.innerHTML="<b>🎉 Chính xác! +"+g+" XP</b><br>"+q.e}
+ else{streak=0;bs[i].classList.add("bad","shake");wrong.push(q);fb.className="fb bad";fb.innerHTML="<b>Chưa đúng. Đáp án: "+q.a+"</b><br>"+q.e}
+ bar();document.getElementById("nx").innerHTML='<button class="go" id="go">'+(qi+1<Q.length?"Câu tiếp theo →":"Xem kết quả 🏆")+'</button>';
+ document.getElementById("go").onclick=next;document.getElementById("go").focus()}
+function next(){qi++;if(qi<Q.length)show();else end()}
+function end(){var p=Math.round(ok/Q.length*100),s=p>=90?3:p>=70?2:p>=40?1:0,t=p>=90?"漢字マスター! Cao thủ kanji":p>=70?"Rất tốt! Sắp thành cao thủ":p>=40?"Khá ổn, luyện thêm một lượt nữa nhé":"Đừng nản, xem lại thẻ học rồi thử lại";
+ if(best[mode]==null||p>best[mode])best[mode]=p;
+ var h='<div class="qc res pop"><div class="st">'+"⭐".repeat(s)+"☆".repeat(3-s)+'</div><div class="sc">'+ok+' / '+Q.length+'</div><p><b>'+t+'</b><br>+'+gain+' XP ở lượt này</p>';
+ if(wrong.length){h+='<div class="rev"><b>Ôn lại các câu sai:</b>';wrong.forEach(function(q){h+='<div>'+(q.s?"":"<b>"+q.q+"</b> → ")+q.a+'<br><small>'+q.e+'</small></div>'});h+='</div>'}
+ app.innerHTML=h+'<button class="go" id="re">Chơi lại 🔁</button> <button class="btn alt" id="hm">Về trang chủ</button></div>';
+ document.getElementById("re").onclick=function(){start(mode)};document.getElementById("hm").onclick=home}
+document.getElementById("home").onclick=home;
+document.addEventListener("keydown",function(e){var q=Q&&Q[qi];if(!q||!document.querySelector(".opts"))return;
+ if(!q.done&&e.key>="1"&&e.key<="4"&&q.opts[e.key-1]!==undefined)pick(+e.key-1)});
+home();
+</script>
+</body>
+</html>
